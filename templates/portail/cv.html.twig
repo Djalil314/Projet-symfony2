@@ -1,21 +1,93 @@
+
 {% extends 'base.html.twig' %}
 
-{% block title %}Hello PortailController!{% endblock %}
+{% block title %}{{ title }} - Portfolio{% endblock %}
 
 {% block body %}
-<style>
-    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
-    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
-</style>
 
-<div class="example-wrapper">
-    <h1>{{ title }}</h1>
- 
-{% if age >= 18 %}
-    <p>tu es majeur</p>
-{% else %}
-    <p>tu es mineur</p>
-{% endif %}
+<header>
+    <nav>
+        <a href="#accueil">PORTFOLIO.</a>
 
-</div>
+        <ul>
+            <li><a href="#apropos">À propos</a></li>
+            <li><a href="#competences">Compétences</a></li>
+            <li><a href="#projets">Projets</a></li>
+            <li><a href="#parcours">Parcours</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+
+    <section id="accueil">
+        <p>ÉTUDIANT EN BUT RÉSEAUX ET TÉLÉCOMMUNICATIONS</p>
+
+        <h1>Bonjour, moi c'est Prénom Nom.</h1>
+
+        <h2>Futur professionnel des réseaux et systèmes.</h2>
+
+        <p>
+            Je suis étudiant et je développe mes compétences
+            dans les réseaux informatiques, les systèmes
+            et le développement web.
+        </p>
+
+        <a href="#projets">Découvrir mes projets</a>
+        <a href="#contact">Me contacter</a>
+    </section>
+
+    <section id="apropos">
+        <h2>À propos de moi</h2>
+
+        <p>
+            Présente ici ton parcours, ta formation,
+            tes centres d'intérêt et tes objectifs professionnels.
+        </p>
+    </section>
+
+    <section id="competences">
+        <h2>Mes compétences</h2>
+
+        <h3>Réseaux informatiques</h3>
+        <p>À compléter avec tes compétences.</p>
+
+        <h3>Systèmes informatiques</h3>
+        <p>À compléter avec tes compétences.</p>
+
+        <h3>Développement web</h3>
+        <p>HTML, CSS et Symfony.</p>
+    </section>
+
+    <section id="projets">
+        <h2>Mes projets</h2>
+
+        <article>
+            <h3>Projet SAE</h3>
+            <p>
+                Présente ici un projet réalisé pendant ta formation :
+                son objectif, les outils utilisés et ce que tu as appris.
+            </p>
+        </article>
+    </section>
+
+    <section id="parcours">
+        <h2>Mon parcours</h2>
+
+        <p>Présente ici tes formations et tes expériences.</p>
+    </section>
+
+    <section id="contact">
+        <h2>Me contacter</h2>
+
+        <p>Tu peux ajouter ici tes coordonnées professionnelles.</p>
+    </section>
+
+</main>
+
+<footer>
+    <p>Portfolio personnel - 2026</p>
+</footer>
+
 {% endblock %}
