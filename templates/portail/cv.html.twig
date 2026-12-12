@@ -1,93 +1,81 @@
-
+{# ============================================================
+   TEMPLATE du CV (en français).
+   Respect du cahier des charges : un en-tête avec l'intitulé du poste visé, puis les
+   sections « Formations », « Expériences professionnelles » et « Compétences ».
+   ============================================================ #}
 {% extends 'base.html.twig' %}
 
-{% block title %}{{ title }} - Portfolio{% endblock %}
+{# {{ title }} : variable envoyée par le contrôleur (PortailController::cv). #}
+{% block title %}{{ title }} | Portfolio{% endblock %}
 
 {% block body %}
-
-<header>
-    <nav>
-        <a href="#accueil">PORTFOLIO.</a>
-
-        <ul>
-            <li><a href="#apropos">À propos</a></li>
-            <li><a href="#competences">Compétences</a></li>
-            <li><a href="#projets">Projets</a></li>
-            <li><a href="#parcours">Parcours</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-    </nav>
+{# TP M2 : <header> = en-tête. Il contient l'intitulé du poste visé (cahier des charges). #}
+<header class="container page-intro">
+    <p class="eyebrow">CURRICULUM VITAE — BENTOUMI Djalil</p>
+    <h1>Pentester / consultant en cybersécurité</h1>
+    <p class="lead-text">Étudiant en BUT Réseaux et Télécommunications, à la recherche d'une alternance.</p>
 </header>
 
-<main>
+{# TP M3 : deux colonnes avec CSS Grid (.cv-layout). #}
+<section class="container content-section cv-layout">
+    <aside class="cv-side">
+        {# Photo de CV facultative : même principe que sur la page À propos. #}
+        <figure class="photo-placeholder cv-photo">
+            <div class="photo-empty">Photo CV</div>
+            <figcaption>Photo facultative</figcaption>
+        </figure>
+        <h2>Coordonnées</h2>
+        <p>Adresse e-mail : djalil.bentoumi@etu.univ-st-etienne.fr</p>
+        <p>Téléphone :  06 36 41 73 86</p>
+        <p>Ville : Roanne</p>
+    </aside>
 
-    <section id="accueil">
-        <p>ÉTUDIANT EN BUT RÉSEAUX ET TÉLÉCOMMUNICATIONS</p>
+    <div class="cv-main">
+        <section class="cv-section">
+            <h2>Formations</h2>
+            <article class="cv-entry">
+                <p class="entry-date">2026 — Aujourd'hui</p>
+                <h3>BUT Réseaux et Télécommunications</h3>
+                <p>IUT Jean Monnet — site de Roanne</p>
+                <p>Formation aux réseaux et aux télécommunications.</p>
+            </article>
+            <article class="cv-entry">
+                <p class="entry-date">Avant 2026</p>
+                <h3>Baccalauréat STI2D — spécialité SIN</h3>
+                <p>Lycée ORT Lyon, Rhône-Alpes.</p>
+            </article>
+        </section>
 
-        <h1>Bonjour, moi c'est Prénom Nom.</h1>
+        <section class="cv-section">
+            <h2>Expériences professionnelles</h2>
+            <article class="cv-entry">
+                <p class="entry-date">15/06/2024 au 30/06/2024</p>
+                <h3>Expérience chez Elkem Silicone IT</h3>
+                <p>
+                    Dans le cadre d'un stage de formation de deux semaines, j'ai eu
+                    l'occasion de découvrir plusieurs aspects de la cybersécurité
+                    en entreprise. J'ai notamment pu observer la mise en place d'une
+                    intelligence artificielle fonctionnant en local, ainsi que découvrir
+                    différentes certifications et leur rôle dans l'amélioration de la
+                    sécurité des systèmes d'information au sein d'une organisation.
+                </p>
+            </article>
+        </section>
 
-        <h2>Futur professionnel des réseaux et systèmes.</h2>
-
-        <p>
-            Je suis étudiant et je développe mes compétences
-            dans les réseaux informatiques, les systèmes
-            et le développement web.
-        </p>
-
-        <a href="#projets">Découvrir mes projets</a>
-        <a href="#contact">Me contacter</a>
-    </section>
-
-    <section id="apropos">
-        <h2>À propos de moi</h2>
-
-        <p>
-            Présente ici ton parcours, ta formation,
-            tes centres d'intérêt et tes objectifs professionnels.
-        </p>
-    </section>
-
-    <section id="competences">
-        <h2>Mes compétences</h2>
-
-        <h3>Réseaux informatiques</h3>
-        <p>À compléter avec tes compétences.</p>
-
-        <h3>Systèmes informatiques</h3>
-        <p>À compléter avec tes compétences.</p>
-
-        <h3>Développement web</h3>
-        <p>HTML, CSS et Symfony.</p>
-    </section>
-
-    <section id="projets">
-        <h2>Mes projets</h2>
-
-        <article>
-            <h3>Projet SAE</h3>
-            <p>
-                Présente ici un projet réalisé pendant ta formation :
-                son objectif, les outils utilisés et ce que tu as appris.
-            </p>
-        </article>
-    </section>
-
-    <section id="parcours">
-        <h2>Mon parcours</h2>
-
-        <p>Présente ici tes formations et tes expériences.</p>
-    </section>
-
-    <section id="contact">
-        <h2>Me contacter</h2>
-
-        <p>Tu peux ajouter ici tes coordonnées professionnelles.</p>
-    </section>
-
-</main>
-
-<footer>
-    <p>Portfolio personnel - 2026</p>
-</footer>
-
+        <section class="cv-section">
+            <h2>Compétences</h2>
+            {# TP M2 : liste à puces <ul>. Ne garder que ce que tu peux expliquer à l'oral. #}
+            <ul class="cv-skills">
+                <li>Réseaux : adressage IP et notions d'architecture réseau.</li>
+                <li>Systèmes : premières manipulations sous Windows et Linux.</li>
+                <li>Web : structure HTML et mise en forme CSS.</li>
+                <li>Développement : découverte de PHP, Symfony et des templates Twig (SAE 1.04).</li>
+                <li>Cybersécurité : notions de base sur les vulnérabilités et les attaques courantes.</li>
+                <li>Comptes créés sur Hack The Box et Try Hack Me (platformes d'entraînement en cybersécurité)</li>
+                <li> Langues : français (niveau C1), anglais (niveau B2).</li>
+                <li> Certifications : obtention du certificat introduction à la cybersécurité de CISCO.</li>
+            </ul>
+        </section>
+    </div>
+</section>
 {% endblock %}

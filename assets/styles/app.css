@@ -1,3 +1,686 @@
+/*
+ * Feuille de style du portfolio
+ * Version optimisée pour la lisibilité des preuves visuelles.
+ *
+ * [M3]    = notion vue dans le TP M3 (CSS)
+ * [Boots] = classe Bootswatch / Bootstrap
+ * [Init]  = initiative personnelle
+ */
+
+/* ---------- Variables CSS ---------- */
+
+:root {
+    --fond: #f4f7fb;
+    --texte: #1d2b3a;
+    --texte-secondaire: #596b7d;
+    --bleu: #176b87;
+    --bleu-clair: #dceef4;
+    --bordure: #d5e0e8;
+}
+
+/* ---------- Propriétés générales ---------- */
+
 body {
-    background-color: skyblue;
+    margin: 0;
+    background-color: var(--fond);
+    color: var(--texte);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: var(--bleu);
+}
+
+/* ---------- En-tête et menu ---------- */
+
+.site-header {
+    background-color: #ffffff;
+    border-bottom: 1px solid var(--bordure);
+}
+
+.site-header nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.navbar-brand {
+    font-weight: bold;
+    letter-spacing: 0.08em;
+}
+
+.brand-dot {
+    color: var(--bleu);
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--texte);
+    text-decoration: none;
+}
+
+.nav-links a:hover {
+    color: var(--bleu);
+    text-decoration: underline;
+}
+
+/* ---------- Page d'accueil ---------- */
+
+.hero {
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    align-items: center;
+    gap: 3rem;
+    padding-top: 4rem;
+    padding-bottom: 3rem;
+}
+
+.hero h1,
+.page-intro h1 {
+    margin-bottom: 1rem;
+    font-size: 2.8rem;
+    line-height: 1.15;
+}
+
+.hero h1 span {
+    display: block;
+    color: var(--bleu);
+}
+
+.lead-text {
+    max-width: 720px;
+    color: var(--texte-secondaire);
+    font-size: 1.15rem;
+}
+
+.eyebrow {
+    color: var(--bleu);
+    font-size: 0.8rem;
+    font-weight: bold;
+    letter-spacing: 0.12em;
+}
+
+/* ---------- Animation machine à écrire ---------- */
+
+.typewriter {
+    font-family: "Courier New", monospace;
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: var(--bleu);
+    white-space: nowrap;
+    overflow: hidden;
+    width: 25ch;
+    border-right: 3px solid var(--bleu);
+
+    animation:
+        ecriture 3s steps(25) 1,
+        curseur 0.8s step-end infinite;
+}
+
+@keyframes ecriture {
+    from {
+        width: 0;
+    }
+
+    to {
+        width: 25ch;
+    }
+}
+
+@keyframes curseur {
+    50% {
+        border-right-color: transparent;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .typewriter {
+        animation: none;
+    }
+}
+
+/* ---------- Section Pour en savoir plus ---------- */
+
+.more-section,
+.content-section {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+}
+
+.more-card {
+    max-width: 720px;
+    margin-top: 1rem;
+}
+
+.more-card .card-header {
+    color: var(--bleu);
+    font-weight: bold;
+    letter-spacing: 0.06em;
+}
+
+/* ---------- Pages intérieures ---------- */
+
+.page-intro {
+    padding-top: 3rem;
+    padding-bottom: 1rem;
+}
+
+.about-text {
+    max-width: 850px;
+    margin-bottom: 2rem;
+}
+
+.small-note {
+    margin-top: 1.5rem;
+    color: var(--texte-secondaire);
+    font-size: 0.9rem;
+}
+
+/* ---------- Galerie de photos ---------- */
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+.photo-placeholder {
+    margin: 0;
+    padding: 0.8rem;
+    background: #ffffff;
+    border: 1px dashed #91a8b8;
+    border-radius: 0.5rem;
+}
+
+.photo-empty {
+    min-height: 220px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--bleu-clair);
+    color: var(--bleu);
+    font-weight: bold;
+}
+
+.photo-placeholder figcaption {
+    padding: 0.7rem 0.2rem 0.1rem;
+    color: var(--texte-secondaire);
+    font-size: 0.9rem;
+}
+
+.home-photo .photo-empty {
+    min-height: 330px;
+}
+
+/* ---------- Page À propos : lien clignotant « Le projet » + section projet ---------- */
+
+/* AJOUT : défilement en douceur quand on clique sur le lien d'ancre (une seule propriété). */
+html {
+    scroll-behavior: smooth;
+}
+
+/* AJOUT : lien en forme de bouton à contour ; il clignote grâce à l'animation ci-dessous. */
+.projet-lien {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.5rem 1.2rem;
+    border: 2px solid var(--bleu);
+    border-radius: 2rem;
+    color: var(--bleu);
+    font-weight: bold;
+    text-decoration: none;
+
+    /* nom de l'animation, durée d'un cycle, vitesse, répétition sans fin */
+    animation: clignote 1.6s ease-in-out infinite;
+}
+
+/* Au survol : le bouton arrête de clignoter (plus facile à cliquer). */
+.projet-lien:hover {
+    background-color: var(--bleu);
+    color: #ffffff;
+    animation: none;
+}
+
+/* [Init] @keyframes : l'opacité descend à 30 % au milieu (50 %), puis remonte : ça clignote. */
+@keyframes clignote {
+    0% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.3;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .projet-lien {
+        animation: none;
+    }
+}
+
+/* [M3] Grid : texte du projet à gauche, image à droite. */
+.projet-grid {
+    margin-top: 1rem;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: start;
+    gap: 1.5rem;
+}
+
+.projet-card h3 {
+    margin-top: 1.2rem;
+    font-size: 1.1rem;
+}
+
+.projet-card h3:first-child {
+    margin-top: 0;
+}
+
+/* ---------- CV ---------- */
+
+.cv-layout {
+    display: grid;
+    grid-template-columns: 0.75fr 1.5fr;
+    gap: 2rem;
+}
+
+.cv-side,
+.cv-main,
+.ac-card,
+.contact-form,
+.print-note {
+    padding: 1.5rem;
+    background: #ffffff;
+    border: 1px solid var(--bordure);
+    border-radius: 0.6rem;
+}
+
+.cv-photo .photo-empty {
+    min-height: 200px;
+}
+
+.cv-side h2,
+.cv-section h2 {
+    margin-top: 0;
+    color: var(--bleu);
+    font-size: 1.4rem;
+}
+
+.cv-section + .cv-section {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--bordure);
+}
+
+.cv-entry {
+    margin-top: 1.2rem;
+}
+
+.cv-entry h3 {
+    margin-bottom: 0.3rem;
+    font-size: 1.1rem;
+}
+
+.entry-date {
+    margin-bottom: 0.2rem;
+    color: var(--bleu);
+    font-weight: bold;
+}
+
+.cv-skills {
+    padding-left: 1.2rem;
+}
+
+/* ---------- E-portfolio : apprentissages critiques ---------- */
+
+/* Trois colonnes conservées sur ordinateur */
+.ac-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: 1.5rem;
+}
+
+/* Les cartes utilisent toute la largeur disponible */
+.ac-card {
+    min-width: 0;
+    padding: 1rem;
+    background: #ffffff;
+    border: 1px solid var(--bordure);
+    border-radius: 0.6rem;
+    overflow-wrap: break-word;
+}
+
+.ac-card h2 {
+    font-size: 1.15rem;
+}
+
+.ac-card h3 {
+    margin-top: 1.2rem;
+    font-size: 1rem;
+}
+
+.ac-card .proof-placeholder {
+    margin-bottom: 1rem;
+}
+
+/* Analyse réflexive dépliable */
+.ac-card summary {
+    margin-top: 1rem;
+    color: var(--bleu);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* ---------- Animation des trois colonnes ---------- */
+
+.ac-col {
+    animation: apparition 0.8s ease both;
+}
+
+.ac-col:nth-child(2) {
+    animation-delay: 0.25s;
+}
+
+.ac-col:nth-child(3) {
+    animation-delay: 0.5s;
+}
+
+@keyframes apparition {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ac-col {
+        animation: none;
+    }
+}
+
+/* ---------- Couleurs des cartes ---------- */
+
+.ac-grid .ac-main {
+    border-top: 6px solid #4cc3dd;
+}
+
+.ac-grid .ac-ac1104 {
+    border-top: 6px solid #f0ad4e;
+}
+
+.ac-grid .ac-ac1303 {
+    border-top: 6px solid #a78bfa;
+}
+
+/* ---------- Captures d'écran et preuves visuelles ---------- */
+
+/* Cadre extérieur des captures */
+.proof-placeholder {
+    margin: 0;
+    padding: 0.4rem;
+    border: 1px dashed #91a8b8;
+    background: #f5f9fc;
+    color: var(--texte-secondaire);
+    border-radius: 0.5rem;
+}
+
+/* On récupère de la place pour les images */
+.proof-image-frame {
+    padding: 0.2rem;
+    background: #ffffff;
+    border-radius: 0.3rem;
+}
+
+/* Images : largeur maximale et proportions originales */
+.proof-image {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    max-height: none;
+    object-fit: contain;
+    object-position: center;
+    margin: 0 auto;
+}
+
+/* Capture spécifique Active Directory */
+.proof-image-ac1104 {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    object-fit: contain;
+    object-position: center;
+    margin: 0 auto;
+}
+
+/* Emplacement des images non renseignées */
+.proof-empty {
+    min-height: 200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.proof-placeholder figcaption {
+    margin-top: 0.8rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+/* ---------- Listes et analyses réflexives ---------- */
+
+.ac-tech,
+.gibbs-list {
+    padding-left: 1.3rem;
+}
+
+.gibbs-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+.gibbs-list li {
+    margin-bottom: 0.5rem;
+}
+
+.a-completer {
+    color: var(--texte-secondaire);
+    font-style: italic;
+}
+
+.self-eval {
+    margin-top: 1rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--bordure);
+}
+
+/* ---------- Formulaire de contact ---------- */
+
+.form-section {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: start;
+    gap: 1.5rem;
+}
+
+.contact-form .form-field {
+    margin-bottom: 1rem;
+}
+
+.form-field label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-weight: bold;
+}
+
+.form-field input,
+.form-field textarea {
+    width: 100%;
+    padding: 0.7rem;
+    border: 1px solid #aebdca;
+    border-radius: 0.3rem;
+    font: inherit;
+}
+
+.print-note h2 {
+    font-size: 1.3rem;
+}
+
+/* ---------- Pied de page ---------- */
+
+.site-footer {
+    margin-top: 3rem;
+    padding: 1.5rem 5%;
+    background: #ffffff;
+    border-top: 1px solid var(--bordure);
+    color: var(--texte-secondaire);
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.site-footer p {
+    margin: 0.2rem 0;
+}
+
+/* ---------- Responsive : tablettes ---------- */
+
+@media (max-width: 900px) {
+    .ac-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hero {
+        gap: 2rem;
+    }
+}
+
+/* ---------- Responsive : téléphones ---------- */
+
+@media (max-width: 600px) {
+    .site-header nav,
+    .nav-links {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    /* AJOUT : .projet-grid passe aussi en une colonne */
+    .hero,
+    .photo-grid,
+    .cv-layout,
+    .form-section,
+    .ac-grid,
+    .projet-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding-top: 2rem;
+        gap: 1.5rem;
+    }
+
+    .hero h1,
+    .page-intro h1 {
+        font-size: 2.1rem;
+    }
+
+    .photo-empty,
+    .home-photo .photo-empty {
+        min-height: 190px;
+    }
+
+    .ac-card {
+        padding: 1rem;
+    }
+
+    .proof-image-ac1104 {
+        width: 100%;
+        height: auto;
+        max-height: none;
+        object-fit: contain;
+    }
+}
+
+/* ---------- Impression du CV en PDF ---------- */
+
+@media print {
+    .no-print {
+        display: none;
+    }
+
+    body {
+        background-color: #ffffff;
+    }
+}
+
+/* ---------- Agrandissement des preuves au clic ---------- */
+
+.proof-lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(5, 12, 22, 0.94);
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+}
+
+.proof-lightbox:target {
+    display: flex;
+}
+
+.proof-lightbox img {
+    position: relative;
+    z-index: 2;
+    display: block;
+    max-width: 95vw;
+    max-height: 90vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 0.5rem;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+}
+
+.proof-lightbox-close {
+    position: absolute;
+    inset: 0;
+    cursor: zoom-out;
+}
+
+.proof-image-link {
+    display: block;
+    cursor: zoom-in;
+}
+
+.proof-image-link:hover img {
+    filter: brightness(1.05);
+    transition: filter 0.2s ease;
 }

@@ -1,0 +1,46 @@
+{# ============================================================
+   TEMPLATE du formulaire d'inscription (sans base de données).
+   Cahier des charges : une fois les champs remplis, le visiteur peut imprimer
+   le CV en PDF. Principe retenu (simple, sans code serveur) :
+   le formulaire envoie vers la page CV, puis le visiteur fait Ctrl+P > PDF.
+   ============================================================ #}
+{% extends 'base.html.twig' %}
+
+{% block title %}Formulaire | Portfolio{% endblock %}
+
+{% block body %}
+<section class="container page-intro">
+    <p class="eyebrow">FORMULAIRE</p>
+    <h1>Formulaire d'inscription</h1>
+    <p class="lead-text">Renseignez vos coordonnées pour accéder à mon CV et l'imprimer en PDF.</p>
+</section>
+
+<section class="container content-section form-section">
+    {# TP M2 : le formulaire n'envoie rien à un serveur ni à une base de données.
+       action = page vers laquelle on va quand on clique ; method="get" = les valeurs
+       passent simplement dans l'adresse. path('cv') donne l'adresse de la page CV. #}
+    <form class="contact-form" action="{{ path('cv') }}" method="get">
+        {# TP M2 : chaque label est relié à son champ par for = id. #}
+        <div class="form-field">
+            <label for="nom">Votre nom</label>
+            {# required = champ obligatoire (vérifié par le navigateur). #}
+            <input type="text" id="nom" name="nom" required>
+        </div>
+        <div class="form-field">
+            <label for="mail">Votre e-mail</label>
+            {# type="email" : le navigateur vérifie le format de l'adresse. #}
+            <input type="email" id="mail" name="mail" required>
+        </div>
+        <div class="form-field">
+            <label for="objet">Votre entreprise ou organisme</label>
+            <input type="text" id="objet" name="objet" required>
+        </div>
+        <button class="btn btn-primary" type="submit">S'inscrire et télécharger le CV</button>
+    </form>
+
+    <div class="print-note">
+        <h2>Imprimer le CV</h2>
+        <p>Merci de confirmer votre inscription pour pouvoir télécharger le CV</p>
+    </div>
+</section>
+{% endblock %}

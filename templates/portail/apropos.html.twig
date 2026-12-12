@@ -1,0 +1,96 @@
+{# ============================================================
+   TEMPLATE « Pour en savoir plus » : photos liées aux loisirs, passions, projets.
+   Cahier des charges : les pages autres que l'accueil sont en FRANÇAIS.
+   ============================================================ #}
+{% extends 'base.html.twig' %}
+
+{% block title %}À propos | Portfolio{% endblock %}
+
+{% block body %}
+<section class="container page-intro">
+    <p class="eyebrow">PROFIL PERSONNEL</p>
+    <h1>À propos de moi</h1>
+    <p class="lead-text">Mes loisirs, mes passions et mes projets.</p>
+</section>
+
+<section class="container content-section">
+    <div class="about-text">
+        <h2>Mes centres d'intérêt</h2>
+
+        {# AJOUT : lien d'ancre (TP M2 : <a href="#id">). Le # renvoie vers l'élément qui porte
+           id="projet", plus bas dans la page. La classe .projet-lien le fait clignoter (app.css). #}
+        <a class="projet-lien" href="#projet">Le projet ↓</a>
+    </div>
+
+    <div class="photo-grid">
+        <figure class="photo-placeholder">
+            <img src="{{ asset('images/A propos/Passion 1.jpg') }}" alt="Photo illustrant la boxe">
+            <figcaption>
+                <strong>La boxe</strong><br>
+                La boxe m'apprend à rester rigoureux et à ne pas baisser les bras.<br>
+                Photo : Chris Kendall — <a href="https://unsplash.com/fr/photos/boxer-photography-sJ6az6-T1u8">Unsplash</a> ·
+                <a href="https://unsplash.com/license">Licence Unsplash</a>.
+            </figcaption>
+        </figure>
+        <figure class="photo-placeholder">
+            <img src="{{ asset('images/A propos/Passion 2.jpg') }}" alt="Photo illustrant l'informatique">
+            <figcaption>
+                <strong>Les CTF et le Pentest</strong><br>
+                Les CTF me permettent de pratiquer la cybersécurité et d'apprendre par moi-même.<br>
+                Photo : Shahadat Rahman — <a href="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb">Unsplash</a> ·
+                <a href="https://unsplash.com/license">Licence Unsplash</a>.
+            </figcaption>
+        </figure>
+        <figure class="photo-placeholder">
+            <img src="{{ asset('images/A propos/Passion 3.jpg') }}" alt="Photo illustrant la musique">
+            <figcaption>
+                <strong>La musique</strong><br>
+                J'écoute de la musique pour m'évader et trouver de l'inspiration.<br>
+                Photo : Igor Omilaev — <a href="https://unsplash.com/">Unsplash</a> ·
+                <a href="https://unsplash.com/license">Licence Unsplash</a>.
+            </figcaption>
+        </figure>
+    </div>
+</section>
+
+{# ============================================================
+   AJOUT : section « Le projet » (cible du lien clignotant ci-dessus).
+   id="projet" = le point d'arrivée de l'ancre. Contenu : mon lab Active Directory
+   et le début de mon write-up. Les textes « À compléter » sont à écrire par toi.
+   ============================================================ #}
+<section class="container content-section" id="projet">
+    <p class="eyebrow">PROJET PERSONNEL — EN COURS</p>
+    <h2>Le projet : Asterial.Local, un lab Active Directory</h2>
+    {# TP M3 : Grid à 2 colonnes (texte à gauche, image à droite). #}
+    <div class="projet-grid">
+        {# projet-card = notre bloc ; ac-card = la « carte » déjà stylée dans app.css (réutilisée). #}
+        <div class="projet-card ac-card">
+            <h3>Objectif</h3>
+            <p>Monter un environnement Active Directory dans un lab personnel, isolé, pour comprendre
+               comment il fonctionne puis comment il peut être attaqué et protégé.</p>
+
+            <h3>Ce que j'ai mis en place</h3>
+            <ul>
+                <li>Machines virtuelles : <span class="a-completer"> Windows Server 2025, Windows 11 et VM Parrot OS</span></li>
+                <li>Contrôleur de domaine : <span class="a-completer">Asterial.Local </span></li>
+                <li>Utilisateurs, groupes et postes clients : <span class="a-completer">25 utilisateurs, 3 groupes, 1 postes</span></li>
+            </ul>
+
+            <h3>Write-up (début)</h3>
+            <ol>
+                <li>Contexte et schéma du lab : <span class="a-completer">Partie Compléter.</span></li>
+                <li>Mise en place du domaine : <span class="a-completer">À venir.</span></li>
+                <li>Étapes de l'attaque : <span class="a-completer">À venir.</span></li>
+                <li>Correctifs et protection : <span class="a-completer">À venir.</span></li>
+            </ol>
+        </div>
+
+        {# Emplacement d'image : schéma du lab ou capture de la console AD.
+           Remplacer <div class="proof-empty"> par <img src="{{ asset('images/A propos/lab-ad.png') }}" alt="Schéma de mon lab Active Directory"> #}
+        <figure class="proof-placeholder">
+            <div class="proof-empty">Schéma du lab ou capture de la console Active Directory</div>
+            <figcaption>Légende à compléter (ne montre aucune donnée sensible).</figcaption>
+        </figure>
+    </div>
+</section>
+{% endblock %}

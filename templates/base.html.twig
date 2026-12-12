@@ -1,24 +1,59 @@
+{# ============================================================
+   base.html.twig = LA BASE HTML / TWIG (notes de cours : « Base html twig »)
+   C'est le squelette commun à toutes les pages (TP M2 : squelette d'une page).
+   Les autres templates font {% extends 'base.html.twig' %} et ne remplissent
+   que les blocs {% block ... %} : on n'écrit donc le <head>, le menu et le
+   pied de page qu'UNE seule fois.
+   ============================================================ #}
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="UTF-8">
-        <title>{% block title %}Welcome!{% endblock %}</title>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
-        {% block stylesheets %}
-        {% endblock %}
+{# TP M2 : lang indique la langue de la page (lecteurs d'écran, traduction). #}
+<html lang="fr">
+<head>
+    {# TP M2 : encodage des caractères (accents). #}
+    <meta charset="UTF-8">
+    {# TP M3 : sans cette ligne, un téléphone affiche la page en miniature. #}
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {# TP M2 : le <title> = nom de l'onglet. Chaque page peut le remplacer (block title). #}
+    <title>{% block title %}Portfolio — BUT Réseaux & Télécommunications{% endblock %}</title>
 
-        {% block javascripts %}
-            {% block importmap %}{{ importmap('app') }}{% endblock %}
-        {% endblock %}
+    {# Cahier des charges SAE : thème Bootswatch (« Flatly ») = Bootstrap prêt à l'emploi. #}
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootswatch@5.3.3/dist/flatly/bootstrap.min.css">
+    {# TP M3 : UN SEUL fichier CSS externe, relié depuis le head (la bonne méthode).
+       asset() est une fonction Twig qui donne l'adresse du fichier dans assets/. #}
+    <link rel="stylesheet" href="{{ asset('styles/app.css') }}">
+    <link rel="stylesheet" href="{{ asset('styles/theme-sombre.css') }}">
+    <script src="{{ asset('js/animation.js') }}" defer></script>
+</head>
+<body>
+{# TP M2 : balises sémantiques header / nav / main / footer. #}
+{# La classe no-print masque cette zone à l'impression du CV (voir app.css). #}
+<header class="site-header no-print">
+    <nav class="navbar navbar-expand-lg container" aria-label="Navigation principale">
+        {# path('accueil') génère l'adresse de la route nommée « accueil » dans le contrôleur. #}
+        <a class="navbar-brand" href="{{ path('accueil') }}">PORTFOLIO<span class="brand-dot">.</span></a>
+        {# TP M3 : le menu est une liste <ul> alignée avec Flexbox (classe .nav-links). #}
+        <ul class="nav-links">
+            <li><a href="{{ path('accueil') }}">Accueil</a></li>
+            <li><a href="{{ path('apropos') }}">À propos</a></li>
+            <li><a href="{{ path('cv') }}">CV</a></li>
+            <li><a href="{{ path('portfolio') }}">E-portfolio</a></li>
+            <li><a href="{{ path('inscription') }}">Formulaire</a></li>
+        </ul>
+    </nav>
+</header>
 
-        {% set frankenphp_hot_reload = app.request.server.get('FRANKENPHP_HOT_RELOAD') %}
-        {% if frankenphp_hot_reload %}
-        <meta name="frankenphp-hot-reload:url" content="{{ frankenphp_hot_reload }}">
-        <script src="https://cdn.jsdelivr.net/npm/idiomorph"></script>
-        <script src="https://cdn.jsdelivr.net/npm/frankenphp-hot-reload/+esm" type="module"></script>
-        {% endif %}
-    </head>
-    <body>
-        {% block body %}{% endblock %}
-    </body>
+<main>
+    {# Chaque page « extends » vient remplir ce bloc avec son contenu. #}
+    {% block body %}{% endblock %}
+</main>
+
+{# Cahier des charges : pied de page sur TOUTES les pages (il est ici, dans la base)
+   avec les informations qui « protègent » le site contre la copie. #}
+<footer class="site-footer no-print">
+    <p>© 2026 BENTOUMI Djalil — Tous droits réservés.</p>
+    <p>Reproduction ou copie interdite sans autorisation de l'auteur (Code de la propriété intellectuelle, art. L122-4).</p>
+    <p>Crédits : textes et code de l'auteur ; images personnelles ou libres de droits (source indiquée sous chaque image).</p>
+    <p>Site réalisé pour la SAE 1.04 — BUT Réseaux &amp; Télécommunications.</p>
+</footer>
+</body>
 </html>

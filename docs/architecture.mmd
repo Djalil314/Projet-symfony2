@@ -1,0 +1,6 @@
+flowchart TD
+    N["Navigateur du visiteur"] -->|"demande une adresse (/, /cv ...)"| C["PortailController.php<br/>(src/Controller)"]
+    C -->|"render()"| T["Templates Twig<br/>(templates/portail)<br/>accueil - apropos - cv - portfolio - inscription"]
+    T -->|"extends"| B["base.html.twig<br/>head, menu, pied de page"]
+    B -->|"link"| CSS["app.css (assets/styles)<br/>+ Bootswatch"]
+    T --> R["Page HTML renvoyee au navigateur"]
