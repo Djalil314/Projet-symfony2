@@ -1,46 +1,40 @@
-{# ============================================================
-   TEMPLATE de la page d'accueil (notes de cours : « Template »)
-   Cahier des charges : accueil EN ANGLAIS avec NOM Prénom, groupe TP,
-   une phrase de présentation, et un container « Pour en savoir plus ».
-   ============================================================ #}
-{# On reprend la structure commune (head, menu, pied de page). #}
 {% extends 'base.html.twig' %}
 
-{# On remplace le titre de l'onglet. #}
+{# Présentation d'accueil et aperçu animé du profil. #}
 {% block title %}Home | My portfolio{% endblock %}
 
-{# Tout ce qui est dans ce bloc s'affiche à la place de {% block body %} de la base. #}
 {% block body %}
-{# TP M2 : <section> pour regrouper un morceau de contenu. « container » vient de Bootstrap. #}
+{% include 'portail/_scan.html.twig' %}
+
 <section class="hero container">
     <div class="hero-text">
-        <p class="eyebrow">BUT NETWORKS AND TELECOMMUNICATIONS</p>
-        {# TP M2 : un seul h1 par page = le sujet de la page. #}
+        <p class="eyebrow">BACHELOR'S DEGREE IN NETWORKS AND TELECOMMUNICATIONS</p>
         <h1>Hello, I'm <span>BENTOUMI Djalil.</span></h1>
-        {# INITIATIVE : phrase « tapée à la machine » (animation CSS, voir .typewriter dans app.css). #}
         <p class="typewriter">Networks &amp; cybersecurity</p>
         <p class="lead-text">
-            I am a first-year student in Networks and Telecommunications (TP group A1).
-            I am interested in computer networks, operating systems and cybersecurity,
-            and I would like to become a pentester.
+            I am a first-year Networks and Telecommunications student in group A1.
+            I am interested in computer networks, operating systems, and cybersecurity,
+            and I aspire to become a penetration tester.
         </p>
     </div>
 
     <figure class="photo-placeholder home-photo">
-        <div class="photo-empty">Photo</div>
+        <img src="/images/Acceuil/Reseaux.png" alt="Illustration vectorielle d'un rack de serveurs avec voyants indicateurs">
+        <figcaption>
+            Illustration : Unsplash —
+            <a href="https://unsplash.com/fr/illustrations/rack-de-serveurs-gris-avec-voyants-indicateurs-P8zgVgXm06w">Rack de serveurs gris avec voyants indicateurs</a> ·
+            <a href="https://unsplash.com/license">Licence Unsplash</a>.
+        </figcaption>
     </figure>
 </section>
 
-{# Cahier des charges : container Bootswatch « Pour en savoir plus ».
-   Ici c'est le composant « card » de Bootstrap/Bootswatch (classes card, card-header, card-body...). #}
 <section class="container more-section">
     <h2>Discover my profile</h2>
     <div class="card more-card">
         <div class="card-header">For more information</div>
         <div class="card-body">
             <h3 class="card-title">A little more about me</h3>
-            <p class="card-text">My hobbies, my passions and my projects, with a few pictures.</p>
-            {# TP M2 : lien <a href="..."> ; path('apropos') vient du contrôleur. btn = bouton Bootstrap. #}
+            <p class="card-text">My hobbies, interests, and projects, along with a few photos.</p>
             <a class="btn btn-primary" href="{{ path('apropos') }}">Learn more</a>
         </div>
     </div>

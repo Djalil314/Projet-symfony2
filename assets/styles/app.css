@@ -1,11 +1,4 @@
-/*
- * Feuille de style du portfolio
- * Version optimisée pour la lisibilité des preuves visuelles.
- *
- * [M3]    = notion vue dans le TP M3 (CSS)
- * [Boots] = classe Bootswatch / Bootstrap
- * [Init]  = initiative personnelle
- */
+/* Styles communs du portfolio. */
 
 /* ---------- Variables CSS ---------- */
 
@@ -227,14 +220,12 @@ a {
     min-height: 330px;
 }
 
-/* ---------- Page À propos : lien clignotant « Le projet » + section projet ---------- */
+/* ---------- Section projet ---------- */
 
-/* AJOUT : défilement en douceur quand on clique sur le lien d'ancre (une seule propriété). */
 html {
     scroll-behavior: smooth;
 }
 
-/* AJOUT : lien en forme de bouton à contour ; il clignote grâce à l'animation ci-dessous. */
 .projet-lien {
     display: inline-block;
     margin-top: 1rem;
@@ -245,18 +236,15 @@ html {
     font-weight: bold;
     text-decoration: none;
 
-    /* nom de l'animation, durée d'un cycle, vitesse, répétition sans fin */
     animation: clignote 1.6s ease-in-out infinite;
 }
 
-/* Au survol : le bouton arrête de clignoter (plus facile à cliquer). */
 .projet-lien:hover {
     background-color: var(--bleu);
     color: #ffffff;
     animation: none;
 }
 
-/* [Init] @keyframes : l'opacité descend à 30 % au milieu (50 %), puis remonte : ça clignote. */
 @keyframes clignote {
     0% {
         opacity: 1;
@@ -277,7 +265,6 @@ html {
     }
 }
 
-/* [M3] Grid : texte du projet à gauche, image à droite. */
 .projet-grid {
     margin-top: 1rem;
     display: grid;
@@ -352,7 +339,6 @@ html {
 
 /* ---------- E-portfolio : apprentissages critiques ---------- */
 
-/* Trois colonnes conservées sur ordinateur */
 .ac-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -360,7 +346,6 @@ html {
     gap: 1.5rem;
 }
 
-/* Les cartes utilisent toute la largeur disponible */
 .ac-card {
     min-width: 0;
     padding: 1rem;
@@ -437,9 +422,8 @@ html {
     border-top: 6px solid #a78bfa;
 }
 
-/* ---------- Captures d'écran et preuves visuelles ---------- */
+/* ---------- Images de preuve ---------- */
 
-/* Cadre extérieur des captures */
 .proof-placeholder {
     margin: 0;
     padding: 0.4rem;
@@ -449,14 +433,12 @@ html {
     border-radius: 0.5rem;
 }
 
-/* On récupère de la place pour les images */
 .proof-image-frame {
     padding: 0.2rem;
     background: #ffffff;
     border-radius: 0.3rem;
 }
 
-/* Images : largeur maximale et proportions originales */
 .proof-image {
     display: block;
     width: 100%;
@@ -468,7 +450,6 @@ html {
     margin: 0 auto;
 }
 
-/* Capture spécifique Active Directory */
 .proof-image-ac1104 {
     display: block;
     width: 100%;
@@ -479,7 +460,6 @@ html {
     margin: 0 auto;
 }
 
-/* Emplacement des images non renseignées */
 .proof-empty {
     min-height: 200px;
     display: flex;
@@ -590,7 +570,6 @@ html {
         align-items: flex-start;
     }
 
-    /* AJOUT : .projet-grid passe aussi en une colonne */
     .hero,
     .photo-grid,
     .cv-layout,

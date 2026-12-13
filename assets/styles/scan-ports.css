@@ -1,0 +1,103 @@
+/* Terminal animé de la page d'accueil. */
+
+.scan-section {
+    padding-top: 1rem;
+    padding-bottom: 2rem;
+}
+
+.scan {
+    --scan-fond: #0b1320;
+    --scan-texte: #cfe3ee;
+    --scan-cyan: #4cc3dd;
+    --scan-gris: #8a97a5;
+
+    max-width: 760px;
+    background-color: var(--scan-fond);
+    border: 1px solid #263646;
+    border-radius: 0.6rem;
+    overflow: hidden;
+}
+
+.scan-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 0.9rem;
+    background-color: #15212e;
+}
+.dot {
+    width: 0.8rem;
+    height: 0.8rem;
+    border-radius: 50%;
+}
+.dot-red    { background-color: #ff5f57; }
+.dot-yellow { background-color: #febc2e; }
+.dot-green  { background-color: #28c840; }
+.scan-title {
+    margin-left: 0.5rem;
+    color: var(--scan-gris);
+    font-family: "Courier New", monospace;
+    font-size: 0.85rem;
+}
+
+.scan-body {
+    padding: 1rem 1.2rem 1.2rem;
+    overflow-x: auto;
+    font-family: "Courier New", monospace;
+    font-size: 0.95rem;
+    color: var(--scan-texte);
+}
+.scan-body p {
+    margin: 0;
+    white-space: pre;
+    line-height: 1.7;
+}
+.prompt { color: var(--scan-cyan); }
+
+.port   { display: inline-block; width: 10ch; }
+.state  { display: inline-block; width: 8ch; }
+.svc    { display: inline-block; width: 11ch; }
+.open   { color: var(--scan-cyan); }
+.closed { color: var(--scan-gris); }
+
+.typed {
+    display: inline-block;
+    vertical-align: bottom;
+    overflow: hidden;
+    white-space: nowrap;
+    width: 21ch;
+    border-right: 2px solid var(--scan-cyan);
+    animation:
+        taper 2s steps(21) 1 both,
+        curseur-scan 0.8s step-end 3 2s;
+}
+@keyframes taper {
+    from { width: 0; }
+    to   { width: 21ch; }
+}
+@keyframes curseur-scan {
+    50% { border-right-color: transparent; }
+}
+
+.scan-line {
+    animation: ligne 0.4s ease both;
+}
+@keyframes ligne {
+    from { opacity: 0; transform: translateX(-10px); }
+    to   { opacity: 1; transform: none; }
+}
+.l1 { animation-delay: 2.4s; }
+.l2 { animation-delay: 2.9s; }
+.l3 { animation-delay: 3.4s; }
+.l4 { animation-delay: 3.9s; }
+.l5 { animation-delay: 4.4s; }
+.l6 { animation-delay: 4.9s; }
+.l7 { animation-delay: 5.4s; color: var(--scan-cyan); }
+
+@media (prefers-reduced-motion: reduce) {
+    .typed, .scan-line { animation: none; }
+}
+
+@media (max-width: 600px) {
+    .scan-body { font-size: 0.8rem; }
+}

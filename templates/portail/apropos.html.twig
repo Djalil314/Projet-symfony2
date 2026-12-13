@@ -1,9 +1,6 @@
-{# ============================================================
-   TEMPLATE « Pour en savoir plus » : photos liées aux loisirs, passions, projets.
-   Cahier des charges : les pages autres que l'accueil sont en FRANÇAIS.
-   ============================================================ #}
 {% extends 'base.html.twig' %}
 
+{# Présentation des centres d'intérêt et du projet personnel. #}
 {% block title %}À propos | Portfolio{% endblock %}
 
 {% block body %}
@@ -17,14 +14,12 @@
     <div class="about-text">
         <h2>Mes centres d'intérêt</h2>
 
-        {# AJOUT : lien d'ancre (TP M2 : <a href="#id">). Le # renvoie vers l'élément qui porte
-           id="projet", plus bas dans la page. La classe .projet-lien le fait clignoter (app.css). #}
         <a class="projet-lien" href="#projet">Le projet ↓</a>
     </div>
 
     <div class="photo-grid">
         <figure class="photo-placeholder">
-            <img src="{{ asset('images/A propos/Passion 1.jpg') }}" alt="Photo illustrant la boxe">
+            <img src="/images/A propos/Passion 1.jpg" alt="Photo illustrant la boxe">
             <figcaption>
                 <strong>La boxe</strong><br>
                 La boxe m'apprend à rester rigoureux et à ne pas baisser les bras.<br>
@@ -33,16 +28,16 @@
             </figcaption>
         </figure>
         <figure class="photo-placeholder">
-            <img src="{{ asset('images/A propos/Passion 2.jpg') }}" alt="Photo illustrant l'informatique">
+            <img src="/images/A propos/Passion 2.jpg" alt="Illustration d'un écran de code informatique">
             <figcaption>
-                <strong>Les CTF et le Pentest</strong><br>
-                Les CTF me permettent de pratiquer la cybersécurité et d'apprendre par moi-même.<br>
+                <strong>Les CTF et le pentest</strong><br>
+                Les CTF me permettent de pratiquer la cybersécurité et d'apprendre en autonomie.<br>
                 Photo : Shahadat Rahman — <a href="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb">Unsplash</a> ·
                 <a href="https://unsplash.com/license">Licence Unsplash</a>.
             </figcaption>
         </figure>
         <figure class="photo-placeholder">
-            <img src="{{ asset('images/A propos/Passion 3.jpg') }}" alt="Photo illustrant la musique">
+            <img src="/images/A propos/Passion 3.jpg" alt="Photo illustrant la musique">
             <figcaption>
                 <strong>La musique</strong><br>
                 J'écoute de la musique pour m'évader et trouver de l'inspiration.<br>
@@ -53,32 +48,25 @@
     </div>
 </section>
 
-{# ============================================================
-   AJOUT : section « Le projet » (cible du lien clignotant ci-dessus).
-   id="projet" = le point d'arrivée de l'ancre. Contenu : mon lab Active Directory
-   et le début de mon write-up. Les textes « À compléter » sont à écrire par toi.
-   ============================================================ #}
 <section class="container content-section" id="projet">
     <p class="eyebrow">PROJET PERSONNEL — EN COURS</p>
     <h2>Le projet : Asterial.Local, un lab Active Directory</h2>
-    {# TP M3 : Grid à 2 colonnes (texte à gauche, image à droite). #}
     <div class="projet-grid">
-        {# projet-card = notre bloc ; ac-card = la « carte » déjà stylée dans app.css (réutilisée). #}
         <div class="projet-card ac-card">
             <h3>Objectif</h3>
-            <p>Monter un environnement Active Directory dans un lab personnel, isolé, pour comprendre
-               comment il fonctionne puis comment il peut être attaqué et protégé.</p>
+            <p>Mettre en place un environnement Active Directory isolé afin d'en comprendre
+               le fonctionnement, les méthodes d'attaque et les mesures de protection.</p>
 
             <h3>Ce que j'ai mis en place</h3>
             <ul>
-                <li>Machines virtuelles : <span class="a-completer"> Windows Server 2025, Windows 11 et VM Parrot OS</span></li>
+                <li>Machines virtuelles : <span class="a-completer">Windows Server 2025, Windows 11 et une machine virtuelle sous Parrot OS</span></li>
                 <li>Contrôleur de domaine : <span class="a-completer">Asterial.Local </span></li>
-                <li>Utilisateurs, groupes et postes clients : <span class="a-completer">25 utilisateurs, 3 groupes, 1 postes</span></li>
+                <li>Utilisateurs, groupes et postes clients : <span class="a-completer">25 utilisateurs, 3 groupes et 1 poste client</span></li>
             </ul>
 
-            <h3>Write-up (début)</h3>
+            <h3>Début du compte rendu</h3>
             <ol>
-                <li>Contexte et schéma du lab : <span class="a-completer">Partie Compléter.</span></li>
+                <li>Contexte et schéma du laboratoire : <span class="a-completer">À compléter.</span></li>
                 <li>Mise en place du domaine : <span class="a-completer">À venir.</span></li>
                 <li>Étapes de l'attaque : <span class="a-completer">À venir.</span></li>
                 <li>Correctifs et protection : <span class="a-completer">À venir.</span></li>
@@ -89,7 +77,7 @@
             <div class="proof-image-frame">
                 <img
                     class="proof-image proof-image-ac1104"
-                    src="{{ asset('images/A propos/Service AD.png') }}"
+                    src="/images/A propos/Service AD.png"
                     alt="Capture du service Active Directory"
                 >
             </div>

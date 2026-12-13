@@ -1,31 +1,23 @@
-{# ============================================================
-   TEMPLATE de l'E-portfolio : 3 apprentissages critiques (AC) de la compétence RT3.
-   Présentation : 3 colonnes côte à côte (Grid, TP M3) ; chaque colonne = une image
-   de preuve au-dessus, puis l'AC en dessous. Les colonnes apparaissent l'une après
-   l'autre (animation CSS .ac-col dans app.css).
-   La page présente les preuves et les descriptions des apprentissages critiques.
-   ============================================================ #}
 {% extends 'base.html.twig' %}
 
+{# Présentation des preuves des apprentissages critiques. #}
 {% block title %}E-portfolio | Portfolio{% endblock %}
 
 {% block body %}
 <section class="container page-intro">
     <p class="eyebrow">PORTFOLIO</p>
     <h1>Mon E-portfolio</h1>
-    <p class="lead-text">Mes réalisations au service des compétences RT1 et RT3 en Réseaux & Télécommunications</p>
+    <p class="lead-text">Mes réalisations au service des compétences RT1 et RT3 en réseaux et télécommunications.</p>
 </section>
 
 <section class="container content-section">
-    {# TP M3 : Grid à 3 colonnes égales (.ac-grid). Chaque <div class="ac-col"> est une colonne animée. #}
     <div class="ac-grid">
 
-        {# ===== COLONNE 1 : AC principal (détaillé) ===== #}
         <div class="ac-col">
             <article class="ac-card ac-main">
                 <figure class="proof-placeholder proof-image-frame">
                     <a href="#preuve-architecture" class="proof-image-link" aria-label="Ouvrir la capture de l'architecture du site en grand">
-                        <img class="proof-image" src="{{ asset('images/Portfolio/AC13.04.png') }}" alt="Capture de la structure du projet Symfony et du serveur web lancé">
+                        <img class="proof-image" src="/images/Portfolio/AC13.04.png" alt="Capture de la structure du projet Symfony et du serveur web lancé">
                     </a>
                     <figcaption>Structure du projet Symfony et lancement du serveur web.</figcaption>
                 </figure>
@@ -34,28 +26,26 @@
             </article>
         </div>
 
-        {# ===== COLONNE 2 : AC11.04 ===== #}
         <div class="ac-col">
             <article class="ac-card ac-ac1104">
                 <figure class="proof-placeholder proof-image-frame">
                     <a href="#preuve-ad" class="proof-image-link" aria-label="Ouvrir la capture Active Directory en grand">
-                        <img class="proof-image proof-image-ac1104" src="{{ asset('images/Portfolio/AC11.04.png') }}" alt="Gestionnaire de serveur Windows : rôle AD DS, serveur DC-01 et événements">
+                        <img class="proof-image proof-image-ac1104" src="/images/Portfolio/AC11.04.png" alt="Gestionnaire de serveur Windows : rôle AD DS, serveur DC-01 et événements">
                     </a>
-                    <figcaption>Mise en place d'un serveur DC sur domain Active Directory</figcaption>
+                    <figcaption>Déploiement d'un contrôleur de domaine Active Directory.</figcaption>
                 </figure>
                 <p class="eyebrow">RT1 · AC11.04</p>
                 <h2>AC11.04 – Maîtriser les rôles et les principes fondamentaux des systèmes d'exploitation</h2>
             </article>
         </div>
 
-        {# ===== COLONNE 3 : AC13.03 ===== #}
         <div class="ac-col">
             <article class="ac-card ac-ac1303">
                 <figure class="proof-placeholder proof-image-frame">
                     <a href="#preuve-python" class="proof-image-link" aria-label="Ouvrir la capture du code Python en grand">
-                        <img class="proof-image" src="{{ asset('images/Portfolio/AC13.03.png') }}" alt="Code Python pour l'AC13.03 : parcours d'une liste et écriture de chaque ligne dans un fichier texte">
+                        <img class="proof-image" src="/images/Portfolio/AC13.03.png" alt="Code Python pour l'AC13.03 : parcours d'une liste et écriture de chaque ligne dans un fichier texte">
                     </a>
-                    <figcaption>Ouverture d'un fichier via l'utilisation d'un algorithme rédigé en python.</figcaption>
+                    <figcaption>Écriture dans un fichier à l'aide d'un programme Python.</figcaption>
                 </figure>
                 <p class="eyebrow">RT3 · AC13.03</p>
                 <h2>AC13.03 – Lire, exécuter, corriger et modifier un programme</h2>
@@ -66,17 +56,17 @@
 
     <div id="preuve-architecture" class="proof-lightbox">
         <a href="#" class="proof-lightbox-close" aria-label="Fermer la capture de l'architecture du site"></a>
-        <img src="{{ asset('images/Portfolio/AC13.04.png') }}" alt="Capture détaillée de la structure du projet Symfony et du serveur web lancé">
+        <img src="/images/Portfolio/AC13.04.png" alt="Capture détaillée de la structure du projet Symfony et du serveur web lancé">
     </div>
 
     <div id="preuve-ad" class="proof-lightbox">
         <a href="#" class="proof-lightbox-close" aria-label="Fermer l'image Active Directory"></a>
-        <img src="{{ asset('images/Portfolio/AC11.04.png') }}" alt="Capture détaillée du Gestionnaire de serveur Windows et d'Active Directory">
+        <img src="/images/Portfolio/AC11.04.png" alt="Capture détaillée du Gestionnaire de serveur Windows et d'Active Directory">
     </div>
 
     <div id="preuve-python" class="proof-lightbox">
         <a href="#" class="proof-lightbox-close" aria-label="Fermer l'image du code Python"></a>
-        <img src="{{ asset('images/Portfolio/AC13.03.png') }}" alt="Capture détaillée du code Python qui écrit des lignes dans un fichier">
+        <img src="/images/Portfolio/AC13.03.png" alt="Capture détaillée du code Python qui écrit des lignes dans un fichier">
     </div>
 </section>
 {% endblock %}

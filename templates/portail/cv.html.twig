@@ -1,31 +1,23 @@
-{# ============================================================
-   TEMPLATE du CV (en français).
-   Respect du cahier des charges : un en-tête avec l'intitulé du poste visé, puis les
-   sections « Formations », « Expériences professionnelles » et « Compétences ».
-   ============================================================ #}
 {% extends 'base.html.twig' %}
 
-{# {{ title }} : variable envoyée par le contrôleur (PortailController::cv). #}
+{# Parcours, expériences et compétences. #}
 {% block title %}{{ title }} | Portfolio{% endblock %}
 
 {% block body %}
-{# TP M2 : <header> = en-tête. Il contient l'intitulé du poste visé (cahier des charges). #}
 <header class="container page-intro">
     <p class="eyebrow">CURRICULUM VITAE — BENTOUMI Djalil</p>
     <h1>Pentester / consultant en cybersécurité</h1>
     <p class="lead-text">Étudiant en BUT Réseaux et Télécommunications, à la recherche d'une alternance.</p>
 </header>
 
-{# TP M3 : deux colonnes avec CSS Grid (.cv-layout). #}
 <section class="container content-section cv-layout">
     <aside class="cv-side">
-        {# On placera ici une photo pour le CV. Pour le moment le chemin reste vide #}
         <figure class="photo-placeholder cv-photo">
-            <div class="photo-empty">Photo CV</div>
+            <div class="photo-empty">Photo à venir</div>
         </figure>
         <h2>Coordonnées</h2>
         <p>Adresse e-mail : djalil.bentoumi@etu.univ-st-etienne.fr</p>
-        <p>Téléphone :  04 78 89 09 19</p>
+        <p>Téléphone : 04 78 89 09 19</p>
         <p>Ville : Lyon</p>
     </aside>
 
@@ -33,7 +25,7 @@
         <section class="cv-section">
             <h2>Formations</h2>
             <article class="cv-entry">
-                <p class="entry-date">2026 — Aujourd'hui</p>
+                <p class="entry-date">2026 — aujourd'hui</p>
                 <h3>BUT Réseaux et Télécommunications</h3>
                 <p>IUT Jean Monnet — site de Roanne</p>
                 <p>Formation aux réseaux et aux télécommunications.</p>
@@ -48,31 +40,36 @@
         <section class="cv-section">
             <h2>Expériences professionnelles</h2>
             <article class="cv-entry">
-                <p class="entry-date">15/06/2024 au 30/06/2024</p>
-                <h3>Expérience chez Elkem Silicone IT</h3>
+                <p class="entry-date">01/08/2025 au 15/08/2025</p>
+                <h3>Employé polyvalent — Picard</h3>
                 <p>
-                    Dans le cadre d'un stage de formation de deux semaines, j'ai eu
-                    l'occasion de découvrir plusieurs aspects de la cybersécurité
-                    en entreprise. J'ai notamment pu observer la mise en place d'une
-                    intelligence artificielle fonctionnant en local, ainsi que découvrir
-                    différentes certifications et leur rôle dans l'amélioration de la
-                    sécurité des systèmes d'information au sein d'une organisation.
+                    J'assurais l'accueil des clients, l'enregistrement de leurs achats et l'encaissement
+                    des paiements, en veillant à la fiabilité des transactions et à la qualité du service.
+                </p>
+            </article>
+            <article class="cv-entry">
+                <p class="entry-date">15/06/2024 au 30/06/2024</p>
+                <h3>Stage de découverte — Elkem Silicone IT</h3>
+                <p>
+                    Lors d'un stage de deux semaines, j'ai découvert plusieurs aspects de la cybersécurité
+                    en entreprise. J'ai notamment observé la mise en place d'une intelligence artificielle
+                    fonctionnant en local et découvert différentes certifications ainsi que leur rôle dans
+                    la sécurité des systèmes d'information.
                 </p>
             </article>
         </section>
 
         <section class="cv-section">
             <h2>Compétences</h2>
-            {# TP M2 : liste à puces <ul>. Ne garder que ce que tu peux expliquer à l'oral. #}
             <ul class="cv-skills">
                 <li>Réseaux : adressage IP et notions d'architecture réseau.</li>
                 <li>Systèmes : premières manipulations sous Windows et Linux.</li>
                 <li>Web : structure HTML et mise en forme CSS.</li>
                 <li>Développement : découverte de PHP, Symfony et des templates Twig (SAE 1.04).</li>
                 <li>Cybersécurité : notions de base sur les vulnérabilités et les attaques courantes.</li>
-                <li>Comptes créés sur Hack The Box et Try Hack Me (platformes d'entraînement en cybersécurité)</li>
-                <li> Langues : français (niveau C1), anglais (niveau B2).</li>
-                <li> Certifications : obtention du certificat introduction à la cybersécurité de CISCO.</li>
+                <li>Comptes créés sur Hack The Box et TryHackMe, plateformes d'entraînement à la cybersécurité.</li>
+                <li>Langues : français (niveau C1), anglais (niveau B2).</li>
+                <li>Certifications : certificat Cisco « Introduction à la cybersécurité ».</li>
             </ul>
         </section>
     </div>

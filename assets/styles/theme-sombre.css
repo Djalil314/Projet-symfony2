@@ -1,23 +1,15 @@
-/*
- * THEME SOMBRE (fichier AJOUTÉ, chargé APRÈS app.css et Bootswatch).
- * Principe : même sélecteurs, même spécificité => la règle écrite en dernier gagne.
- * Pour revenir au thème clair : supprimer la ligne <link> de theme-sombre.css dans base.html.twig.
- *
- * Tout est dans @media screen : à l'impression du CV (Ctrl+P), le thème clair reste utilisé.
- */
+/* Le thème sombre ne s'applique pas à l'impression. */
 @media screen {
 
-    /* [M3] 1) On change les variables : la majorité du site suit automatiquement. */
     :root {
         --fond: #0e1621;
         --texte: #e6edf3;
         --texte-secondaire: #9fb0c0;
-        --bleu: #4cc3dd;            /* cyan : lisible sur fond sombre */
+        --bleu: #4cc3dd;
         --bleu-clair: #16293a;
         --bordure: #263646;
     }
 
-    /* 2) Les blocs qui avaient un fond blanc écrit « en dur » dans app.css. */
     .site-header,
     .site-footer,
     .photo-placeholder,
@@ -26,25 +18,18 @@
     }
     .proof-placeholder { background-color: #101b27; }
 
-    /* 3) Titres et menu : Bootswatch imposait une couleur foncée. */
     h1, h2, h3, h4 { color: var(--texte); }
     .navbar-brand { color: var(--texte); }
 
-    /* 4) Container Bootswatch (card) et bouton. */
     .card { background-color: #15212e; color: var(--texte); border-color: var(--bordure); }
     .card-header { background-color: #1b2b3b; border-color: var(--bordure); }
     .card-title { color: var(--texte); }
     .btn-primary { background-color: var(--bleu); border-color: var(--bleu); color: #0e1621; }
     .btn-primary:hover { background-color: #7fd8ec; border-color: #7fd8ec; color: #0e1621; }
 
-    /* 5) Champs du formulaire. */
     .form-field input { background-color: #0e1621; color: var(--texte); border-color: #3a4f63; }
 
-    /* ---------- Animation JS : apparition au défilement ----------
-     * Le fichier animation.js ajoute la classe .reveal aux blocs (cachés : opacité 0, décalés de 30 px),
-     * puis la classe .visible quand le bloc entre à l'écran (opacité 1, position normale).
-     * transition = le navigateur anime tout seul le passage d'un état à l'autre.
-     */
+    /* États de l'animation au défilement. */
     .reveal {
         opacity: 0;
         transform: translateY(30px);
@@ -56,7 +41,6 @@
     }
 }
 
-/* Bonus accessibilité (comme pour la machine à écrire) : pas d'animation si le système les désactive. */
 @media (prefers-reduced-motion: reduce) {
     .reveal { opacity: 1; transform: none; transition: none; }
 }
