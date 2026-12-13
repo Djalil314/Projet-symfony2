@@ -85,11 +85,15 @@
             </ol>
         </div>
 
-        {# Emplacement d'image : schéma du lab ou capture de la console AD.
-           Remplacer <div class="proof-empty"> par <img src="{{ asset('images/A propos/lab-ad.png') }}" alt="Schéma de mon lab Active Directory"> #}
         <figure class="proof-placeholder">
-            <div class="proof-empty">Schéma du lab ou capture de la console Active Directory</div>
-            <figcaption>Légende à compléter (ne montre aucune donnée sensible).</figcaption>
+            <div class="proof-image-frame">
+                <img
+                    class="proof-image proof-image-ac1104"
+                    src="{{ asset('images/A propos/Service AD.png') }}"
+                    alt="Capture du service Active Directory"
+                >
+            </div>
+            <figcaption>Capture du service Active Directory du projet.</figcaption>
         </figure>
     </div>
 </section>
