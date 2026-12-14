@@ -1,11 +1,12 @@
-/* Terminal animé de la page d'accueil. */
 
 .scan-section {
     padding-top: 1rem;
     padding-bottom: 2rem;
 }
 
+/* Variables locales : valables seulement à l'intérieur de .scan. */
 .scan {
+    --decalage: 0s;
     --scan-fond: #0b1320;
     --scan-texte: #cfe3ee;
     --scan-cyan: #4cc3dd;
@@ -15,9 +16,10 @@
     background-color: var(--scan-fond);
     border: 1px solid #263646;
     border-radius: 0.6rem;
-    overflow: hidden;
+    overflow: hidden;              /* les coins arrondis coupent la barre de titre */
 }
 
+/* ---------- Barre de titre : 3 points + titre, alignés avec Flexbox ---------- */
 .scan-bar {
     display: flex;
     align-items: center;
@@ -28,7 +30,7 @@
 .dot {
     width: 0.8rem;
     height: 0.8rem;
-    border-radius: 50%;
+    border-radius: 50%;            /* un carré avec 50 % de rayon = un rond */
 }
 .dot-red    { background-color: #ff5f57; }
 .dot-yellow { background-color: #febc2e; }
@@ -40,36 +42,39 @@
     font-size: 0.85rem;
 }
 
+/* ---------- Corps du terminal ---------- */
 .scan-body {
     padding: 1rem 1.2rem 1.2rem;
-    overflow-x: auto;
+    overflow-x: auto;              /* sur mobile : défilement horizontal plutôt que casser les colonnes */
     font-family: "Courier New", monospace;
     font-size: 0.95rem;
     color: var(--scan-texte);
 }
 .scan-body p {
     margin: 0;
-    white-space: pre;
+    white-space: pre;              /* garde les espaces : les colonnes restent alignées */
     line-height: 1.7;
 }
 .prompt { color: var(--scan-cyan); }
 
-.port   { display: inline-block; width: 10ch; }
-.state  { display: inline-block; width: 8ch; }
-.svc    { display: inline-block; width: 11ch; }
+/* Colonnes : on réserve une largeur en « ch » (la largeur d'une lettre). */
+.port   { display: inline-block; width: 10ch; }   /* colonne 1 : PORT */
+.state  { display: inline-block; width: 8ch; }    /* colonne 2 : STATE */
+.svc    { display: inline-block; width: 11ch; }   /* colonne 3 : SERVICE */
 .open   { color: var(--scan-cyan); }
 .closed { color: var(--scan-gris); }
 
+/* ---------- Animation 1 : la commande est « tapée » (même technique que .typewriter) ---------- */
 .typed {
     display: inline-block;
     vertical-align: bottom;
-    overflow: hidden;
+    overflow: hidden;              /* ce qui dépasse est caché */
     white-space: nowrap;
-    width: 21ch;
-    border-right: 2px solid var(--scan-cyan);
+    width: 21ch;                   /* « nmap -sV djalil.local » = 21 lettres */
+    border-right: 2px solid var(--scan-cyan);   /* le curseur */
     animation:
-        taper 2s steps(21) 1 both,
-        curseur-scan 0.8s step-end 3 2s;
+        taper 2s steps(21) var(--decalage) 1 both,                   /* écrire en 21 « marches » ; délai = --decalage */
+        curseur-scan 0.8s step-end calc(var(--decalage) + 2s) 3;     /* clignote 3 fois APRES l'écriture, puis s'arrête */
 }
 @keyframes taper {
     from { width: 0; }
@@ -79,25 +84,30 @@
     50% { border-right-color: transparent; }
 }
 
+/* ---------- Animation 2 : les lignes de résultat apparaissent une par une ---------- */
 .scan-line {
-    animation: ligne 0.4s ease both;
+    animation: ligne 0.4s ease both;    /* « both » : invisible pendant le délai, visible à la fin */
 }
 @keyframes ligne {
     from { opacity: 0; transform: translateX(-10px); }
     to   { opacity: 1; transform: none; }
 }
-.l1 { animation-delay: 2.4s; }
-.l2 { animation-delay: 2.9s; }
-.l3 { animation-delay: 3.4s; }
-.l4 { animation-delay: 3.9s; }
-.l5 { animation-delay: 4.4s; }
-.l6 { animation-delay: 4.9s; }
-.l7 { animation-delay: 5.4s; color: var(--scan-cyan); }
+/* Chaque ligne démarre 0,5 s après la précédente ; calc() ajoute le délai commun --decalage. */
+.l1 { animation-delay: calc(var(--decalage) + 2.4s); }
+.l2 { animation-delay: calc(var(--decalage) + 2.9s); }
+.l3 { animation-delay: calc(var(--decalage) + 3.4s); }
+.l4 { animation-delay: calc(var(--decalage) + 3.9s); }
+.l5 { animation-delay: calc(var(--decalage) + 4.4s); }
+.l6 { animation-delay: calc(var(--decalage) + 4.9s); }
+.l7 { animation-delay: calc(var(--decalage) + 5.4s); }
+.l8 { animation-delay: calc(var(--decalage) + 6.2s); color: var(--scan-cyan); }
 
+/* Accessibilité : si le visiteur a désactivé les animations, tout s'affiche tout de suite. */
 @media (prefers-reduced-motion: reduce) {
     .typed, .scan-line { animation: none; }
 }
 
+/* Mobile : texte un peu plus petit. */
 @media (max-width: 600px) {
     .scan-body { font-size: 0.8rem; }
 }

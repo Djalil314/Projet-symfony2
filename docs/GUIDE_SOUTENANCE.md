@@ -26,7 +26,7 @@ lang: fr
 
 | Exigence | État |
 |---|---|
-| Architecture du site définie (draw.io, PowerPoint…) | Fait : `docs/plan-du-site.png` et `docs/architecture.png` |
+| Architecture du site définie (draw.io, PowerPoint…) | Fait : `docs/plan-du-site.png` et `public/images/Portfolio/architecture.png` |
 | Projet Symfony | Fait (testé : les 5 pages répondent) |
 | Bootswatch (thème Flatly) | Fait : lien dans `base.html.twig` + classes `card`, `btn`, `container` |
 | Accueil : NOM Prénom, groupe TP, phrase de présentation | Fait : BENTOUMI Djalil, groupe A1 (**à vérifier**) |
@@ -50,7 +50,7 @@ lang: fr
 
 # 3. Expliquer le code (Controller → Template → Base)
 
-![Architecture du projet](architecture.png)
+![Architecture du projet](../public/images/Portfolio/architecture.png)
 
 **Phrase clé** : « Le navigateur demande une adresse. Le **contrôleur** reconnaît l'adresse (la route) et appelle `render()` avec un **template**. Le template **hérite** de `base.html.twig`, qui contient tout ce qui est commun : head, menu, pied de page. Le CSS est dans un seul fichier. »
 
@@ -169,7 +169,7 @@ Le jury note l'auto-évaluation, la **preuve** et l'**analyse réflexive** (Gibb
 
 | AC | Niveau de détail | Preuve possible | Ce qui reste à faire |
 |---|---|---|---|
-| **AC13.04** Connaître l'architecture et les technologies d'un site Web | Principal | Schéma `docs/architecture.png` ou capture de l'arborescence du projet | Écrire ②③⑤⑥ ; choisir la note /4 ; insérer la preuve |
+| **AC13.04** Connaître l'architecture et les technologies d'un site Web | Principal | Schéma `public/images/Portfolio/architecture.png` ou capture de l'arborescence du projet | Écrire ②③⑤⑥ ; choisir la note /4 ; insérer la preuve |
 | **AC13.02** Lire, exécuter, corriger et modifier un programme | Court | Capture de l'erreur `DEFAULT_URI` + de la ligne ajoutée dans `.env` | Écrire ②③④⑤⑥ ; note /4 |
 | **AC13.03** Traduire un algorithme dans un langage donné | Court | Un extrait de code d'un TP de programmation | Choisir le TP réel, tout écrire. Si vous n'avez pas de preuve honnête, remplacez-le par **AC13.01** (utiliser un système informatique et ses outils : Git, Composer, terminal), bien prouvé par ce projet. |
 
