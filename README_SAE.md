@@ -112,6 +112,14 @@ Pour enregistrer le CV en PDF : ouvrir `/cv`, lancer l'impression du navigateur 
 
 Le projet utilise Symfony 7.4 et demande PHP 8.2 ou supérieur. Dans le dossier du projet :
 
+Copier le modèle d'environnement puis adapter ses valeurs locales. Sous Windows PowerShell :
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Sous Linux ou macOS, utiliser `cp .env.example .env`. Le fichier `.env` contient la configuration locale et ne doit pas être publié.
+
 ```bash
 composer install
 symfony server:start
@@ -125,5 +133,5 @@ Puis ouvrir l'adresse locale indiquée par Symfony CLI. Le site n'utilise pas de
 - 3 AC dans `/portfolio` (plus de niveaux 1/2/3).
 - Animation « machine à écrire » (CSS pur) : voir `docs/GUIDE_SOUTENANCE.md` §4.
 - Formulaire relié à la page CV ; impression PDF propre (`@media print`).
-- `DEFAULT_URI` ajouté dans `.env` (corrige l'erreur de `cache:clear`).
+- `DEFAULT_URI` fourni dans `.env.example` pour configurer l'environnement local.
 - **Lire `docs/GUIDE_SOUTENANCE.docx`** : attentes du prof, conformité, code expliqué, modifications en direct.
