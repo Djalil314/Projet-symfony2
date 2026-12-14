@@ -94,9 +94,9 @@ Le modèle de Gibbs présenté dans le diaporama comporte six étapes : décrire
 
 ## 7. Formulaire et impression du CV
 
-Le formulaire ne stocke et n'envoie aucune donnée. Cela respecte la limite indiquée dans le TP M2 : le traitement d'un formulaire nécessite du code côté serveur, qui n'est pas ajouté ici.
+Le formulaire vérifie côté serveur que le nom, l'adresse e-mail et l'organisme sont renseignés, avec une adresse e-mail valide. Il ne stocke ni n'envoie ces informations ; une session autorise l'accès au CV après validation. Sans formulaire valide, l'accès direct à `/cv` renvoie vers `/inscription`.
 
-Pour enregistrer le CV en PDF : ouvrir `/cv`, lancer l'impression du navigateur (Ctrl+P), puis choisir « Enregistrer au format PDF ». La génération DOCX n'est pas ajoutée : elle nécessiterait un traitement supplémentaire qui n'est pas décrit dans les TP transmis.
+Après avoir rempli le formulaire, lancer l'impression du CV (Ctrl+P), puis choisir « Enregistrer au format PDF ». La génération DOCX n'est pas ajoutée : elle nécessiterait un traitement supplémentaire qui n'est pas décrit dans les TP transmis.
 
 ## 8. Points à vérifier avant la soutenance
 
